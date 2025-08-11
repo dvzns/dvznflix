@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>dvznflix - watch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #000000;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    header {
+      background-color: #000000;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2em;
+      color: #00d9ff;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+      background-color: #000000;
+      flex-wrap: wrap;
+    }
+    select, button {
+      padding: 10px;
+      font-size: 1em;
+      background-color: #000000;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>dvznflix</h1>
+  </header>
+
+  <div class="controls">
+    <button onclick="goBack()">← Back</button>
+    <select id="player-source">
+      <option value="moviesapi.club">moviesapi.club</option>
+    </select>
+    <button onclick="refreshPlayer()">🔄</button>
+    <button onclick="fullscreenPlayer()">⛶</button>
+  </div>
+
+  <iframe id="moviePlayer" allowfullscreen></iframe>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const movieId = urlParams.get('id');
+    const playerSource = document.getElementById('player-source');
+    const moviePlayer = document.getElementById('moviePlayer');
+
+    function getEmbedUrl(source, movieId) {
+      switch (source) {
+        case 'moviesapi.club':
+          return `https://moviesapi.club/movie/${movieId}`;
+      }
+    }
+
+    function updatePlayer() {
+      const selectedSource = playerSource.value;
+      const embedUrl = getEmbedUrl(selectedSource, movieId);
+      moviePlayer.src = embedUrl;
+    }
+
+    function refreshPlayer() {
+      updatePlayer();
+    }
+
+    function fullscreenPlayer() {
+      if (moviePlayer.requestFullscreen) {
+        moviePlayer.requestFullscreen();
+      } else if (moviePlayer.webkitRequestFullscreen) {
+        moviePlayer.webkitRequestFullscreen();
+      } else if (moviePlayer.msRequestFullscreen) {
+        moviePlayer.msRequestFullscreen();
+      }
+    }
+
+    function goBack() {
+      window.location.href = 'index.html';
+    }
+
+    playerSource.addEventListener('change', updatePlayer);
+    updatePlayer();
+  </script>
+
+</body>
+</html>
